@@ -1,0 +1,197 @@
+Q1. What are Annotations?
+Annotations are like instructions to Spring.
+They tell Spring how to handle classes, methods, or variables.
+
+Example:
+
+@RestController
+public class HelloController {
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello World!";
+    }
+}
+
+Here:
+
+@RestController → tells Spring this class handles REST APIs.
+
+@GetMapping("/hello") → maps HTTP GET request /hello to the sayHello() method.
+
+
+Q2. What is a Bean?
+A Bean is simply an object managed by Spring’s IoC container (IoC = Inversion of Control).
+Instead of you creating an object with new, Spring creates and manages it for you.
+
+Example:
+
+@Component // Engine bean will be created
+class Engine {
+    public void start() {
+        System.out.println("Engine started...");
+    }
+}
+
+@Component // Car bean will be created
+class Car {
+    private final Engine engine;
+
+    // Constructor injection
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    public void drive() {
+        engine.start();
+        System.out.println("Car is driving...");
+    }
+}
+
+
+Q3. What is Spring IoC??
+IoC means instead of creating objects manually in our code, we give control to the Spring container to create and manage them. This reduces tight coupling and makes the application flexible and testable.
+
+👉 Real-Life Analogy:
+Normally, if you want a Car, you create an Engine object inside it. With IoC, you just declare you need an Engine, and Spring gives it to you automatically.
+
+Q4. What is Dependency Injection?
+Dependency Injection is a design pattern where dependencies (objects that a class needs) are provided by the Spring container rather than being created manually inside the class.
+
+👉 Example (without DI):
+
+class Car {
+    private Engine engine = new Engine(); // Hard dependency (tight coupling)
+}
+
+
+👉 With DI (Spring way):
+
+@Component
+class Car {
+    private final Engine engine;
+
+    @Autowired  // Spring injects Engine automatically
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+}
+
+Now Car doesn’t create Engine, Spring does.
+
+Q5. What is @Component?
+👉 Interview Answer:
+@Component is used to mark a class as a Spring-managed bean. When Spring starts, it automatically scans the package, finds @Component classes, and registers them in the IoC container.
+
+👉 Example:
+
+@Component
+class MusicPlayer {
+    public void play() {
+        System.out.println("Playing music...");
+    }
+}
+
+
+Q6. What is @Autowired?
+👉 Interview Answer:
+@Autowired tells Spring to inject the required dependency automatically from the IoC container. It works with constructor, setter, or field injection.
+
+👉 Example:
+
+@Component
+class Speaker {
+    public void sound() {
+        System.out.println("Speaker is playing sound...");
+    }
+}
+
+@Component
+class MusicPlayer {
+    @Autowired   // Spring injects Speaker automatically
+    private Speaker speaker;
+
+    public void play() {
+        speaker.sound();
+        System.out.println("Music is playing...");
+    }
+}
+
+Q7. What is ApplicationContext in Spring?
+It’s basically the heart of Spring.
+
+It loads bean definitions (from annotations, XML, or Java config), creates beans, wires dependencies, and gives us those beans when we need them.
+
+
+Q8. What is Auto-Configuration in Spring Boot?
+
+👉 Interview Answer (short & crisp):
+Auto-configuration in Spring Boot automatically configures your application based on the dependencies present on the classpath and the beans you’ve defined. It saves you from writing boilerplate configuration by providing sensible defaults.
+
+🔍 Deeper Explanation:
+
+In traditional Spring, you had to configure almost everything manually in applicationContext.xml or Java @Configuration classes.
+
+With Spring Boot auto-configuration, Boot looks at your project’s classpath (like if you added Spring Web, JPA, Security, etc.), and configures beans automatically for you.
+
+Example: If spring-boot-starter-web is on the classpath → Boot auto-configures DispatcherServlet, Tomcat, Jackson, etc.
+
+If spring-boot-starter-data-jpa is present → Boot configures EntityManagerFactory, DataSource, TransactionManager, etc.
+
+
+Q9. What is @SpringBootApplication?
+👉 Interview Answer (short & crisp):
+@SpringBootApplication is a convenience annotation in Spring Boot that bundles three important annotations:
+
+@SpringBootConfiguration
+
+@EnableAutoConfiguration
+
+@ComponentScan
+
+So when you put @SpringBootApplication on your main class, you’re basically telling Spring:
+
+This is a configuration class (@SpringBootConfiguration)
+
+Enable auto-configuration (@EnableAutoConfiguration)
+
+Scan the package for beans (@ComponentScan)
+
+🔍 Deeper Explanation of its 3 Parts
+
+@SpringBootConfiguration
+
+A specialized form of @Configuration.
+
+Marks the class as a source of bean definitions.
+
+@EnableAutoConfiguration
+
+Tells Spring Boot to configure beans automatically based on the classpath and dependencies.
+
+Example: If spring-boot-starter-web is present → Boot configures DispatcherServlet, Tomcat, etc.
+
+@ComponentScan
+
+Tells Spring to scan the current package and sub-packages for @Component, @Service, @Repository, and @Controller classes, and register them as beans.
+
+Example: If your main class is in com.example.demo, then beans inside com.example.demo.* are scanned.
+
+
+Q10. What happens when you run a Spring Boot application?
+
+     👉 Interview Answer (short & crisp):
+     When you run a Spring Boot application:
+
+     The main() method calls SpringApplication.run().
+
+     A SpringApplication instance is created.
+
+     The Spring IoC container (ApplicationContext) is started.
+
+     Auto-configuration kicks in and configures beans based on the classpath.
+
+     Component scanning finds and registers @Component, @Service, @Repository, and @Controller beans.
+
+     An embedded server (Tomcat/Jetty/Undertow) starts if it’s a web app.
+
+     Finally, the ApplicationContext is ready, and the app starts serving requests.
